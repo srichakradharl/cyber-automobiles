@@ -123,6 +123,42 @@ export const BranchCarousel: React.FC<BranchCarouselProps> = ({ images, city }) 
         )}
       </div>
 
+      {/* Crisp thumbnail strip for multi-photo locations */}
+      {hasMultiple && (
+        <div
+          className="mt-2.5 grid grid-cols-5 gap-2"
+          role="tablist"
+          aria-label={`${city} facility photo thumbnails`}
+        >
+          {images.map((src, i) => {
+            const active = i === index;
+            return (
+              <button
+                key={src}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setIndex(i)}
+                className={`group/thumb relative aspect-[16/10] overflow-hidden rounded-lg border-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy ${
+                  active
+                    ? 'border-racing shadow-sm ring-1 ring-racing/25'
+                    : 'border-transparent opacity-65 hover:opacity-100'
+                }`}
+                aria-label={`Select photo ${i + 1} of ${images.length} for ${city}`}
+              >
+                <img
+                  src={src}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* Lightbox */}
       {lightboxOpen && (
         <div

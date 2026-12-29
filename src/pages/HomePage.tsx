@@ -13,13 +13,13 @@ import {
 } from 'lucide-react';
 import { assetUrl } from '../lib/assetUrl';
 import { HOME_PILLARS, HOME_STATS } from '../data/company';
-import { BRAND_PARTNERS } from '../data/brands';
 import { useEnquiry } from '../context/EnquiryContext';
 import { FadeInView, StaggerCard, StaggerGrid } from '../components/MotionPrimitives';
+import { AnimatedCounter } from '../components/AnimatedCounter';
+import { BrandMarquee } from '../components/BrandMarquee';
 
 const STAT_ICONS = [TrendingUp, Users, MapPin, Award];
 const PILLAR_ICONS = [ShieldCheck, Award, MapPin];
-const FEATURED_BRANDS = BRAND_PARTNERS.filter((b) => b.featured);
 
 export const HomePage: React.FC = () => {
   const { openEnquiry } = useEnquiry();
@@ -75,6 +75,21 @@ export const HomePage: React.FC = () => {
                 Contact Us
               </Link>
             </div>
+
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/15 pt-5 text-xs font-medium text-white/75 sm:text-sm">
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-racing" aria-hidden="true" />
+                24-Hour Dispatch
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-racing" aria-hidden="true" />
+                5 South Indian States
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-racing" aria-hidden="true" />
+                31 Authorized Brands
+              </span>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -92,7 +107,7 @@ export const HomePage: React.FC = () => {
                     <div className="flex items-start justify-between">
                       <div>
                         <p className="font-heading text-3xl font-extrabold tracking-tight text-navy-deep sm:text-4xl">
-                          {stat.value}
+                          <AnimatedCounter value={stat.value} />
                         </p>
                         <p className="mt-1 font-heading text-sm font-bold text-ink-dark">
                           {stat.label}
@@ -121,6 +136,7 @@ export const HomePage: React.FC = () => {
             <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-navy-deep sm:text-4xl">
               Excellence That Grows with You
             </h2>
+            <div className="heading-accent-bar mx-auto" aria-hidden="true" />
             <p className="mt-4 text-base leading-relaxed text-ink-body sm:text-lg">
               From a modest 200 sq.ft office to South India&apos;s leading spare parts
               distributor, our journey is powered by quality, service, and the trust of
@@ -254,24 +270,9 @@ export const HomePage: React.FC = () => {
             </Link>
           </FadeInView>
 
-          <StaggerGrid className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
-            {FEATURED_BRANDS.slice(0, 10).map((brand) => (
-              <StaggerCard key={brand.name}>
-                <Link
-                  to="/products"
-                  className="card-corporate-interactive flex h-28 flex-col items-center justify-center p-4"
-                  title={`${brand.displayName} — ${brand.categoryLabel}`}
-                >
-                  <img
-                    src={brand.logo}
-                    alt={`${brand.displayName} logo`}
-                    loading="lazy"
-                    className="max-h-14 w-auto max-w-[130px] object-contain"
-                  />
-                </Link>
-              </StaggerCard>
-            ))}
-          </StaggerGrid>
+          <div className="mt-10">
+            <BrandMarquee />
+          </div>
         </div>
       </section>
 

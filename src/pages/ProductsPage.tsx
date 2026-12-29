@@ -188,8 +188,9 @@ export const ProductsPage: React.FC = () => {
               {filteredBrands.map((brand) => (
                 <div
                   key={brand.name}
-                  className="card-corporate group flex flex-col justify-between p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/25 hover:shadow-corporate-hover"
+                  className="card-corporate group relative flex flex-col justify-between overflow-hidden p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/25 hover:shadow-corporate-hover"
                 >
+                  <div className="absolute inset-x-0 top-0 h-[3px] bg-transparent transition-colors duration-200 group-hover:bg-racing" />
                   <div className="flex h-24 items-center justify-center rounded-lg bg-white p-2">
                     <img
                       src={brand.logo}

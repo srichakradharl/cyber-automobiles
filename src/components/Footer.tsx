@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Globe, Mail, MapPin } from 'lucide-react';
+import { ArrowUp, Globe, Mail, MapPin } from 'lucide-react';
 import {
   COMPANY,
   FOOTER_COMPANY_LINKS,
@@ -110,9 +110,21 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/12 pt-7 text-xs text-white/60 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-7 text-xs text-white/65 sm:flex-row">
           <p>{COMPANY.copyright}</p>
-          <p>Trusted Automotive Spare Parts Distribution &middot; Est. 1989</p>
+          <div className="flex items-center gap-4">
+            <span className="hidden sm:inline">
+              Trusted Automotive Spare Parts Distribution &middot; Est. 1989
+            </span>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 font-semibold text-white/85 transition-colors hover:border-racing hover:bg-racing hover:text-white"
+            >
+              Back to Top
+              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

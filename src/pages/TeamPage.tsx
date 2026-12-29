@@ -6,6 +6,7 @@ import { PageHero } from '../components/PageHero';
 import { CULTURE_POINTS, TEAM_HIGHLIGHTS, TEAM_PILLARS } from '../data/team';
 import { useEnquiry } from '../context/EnquiryContext';
 import { FadeInView, StaggerCard, StaggerGrid } from '../components/MotionPrimitives';
+import { AnimatedCounter } from '../components/AnimatedCounter';
 
 const PILLAR_ICONS = {
   Briefcase,
@@ -37,7 +38,7 @@ export const TeamPage: React.FC = () => {
                 }`}
               >
                 <p className="font-heading text-4xl font-extrabold tracking-tight">
-                  {stat.value}
+                  <AnimatedCounter value={stat.value} />
                 </p>
                 <p className="mt-1.5 text-sm font-semibold text-white/90">{stat.label}</p>
               </div>

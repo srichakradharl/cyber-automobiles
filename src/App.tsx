@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { EnquiryModal } from './components/EnquiryModal';
 import { ScrollToTop } from './components/ScrollToTop';
+import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { StrengthsPage } from './pages/StrengthsPage';
@@ -32,6 +33,7 @@ export function App() {
           </Routes>
         </main>
         <Footer />
+        <ScrollToTopButton />
         <EnquiryModal />
       </div>
     </EnquiryProvider>

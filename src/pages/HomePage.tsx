@@ -17,6 +17,7 @@ import { useEnquiry } from '../context/EnquiryContext';
 import { FadeInView, StaggerCard, StaggerGrid } from '../components/MotionPrimitives';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { BrandMarquee } from '../components/BrandMarquee';
+import { IconBadge } from '../components/IconBadge';
 
 const STAT_ICONS = [TrendingUp, Users, MapPin, Award];
 const PILLAR_ICONS = [ShieldCheck, Award, MapPin];
@@ -114,9 +115,13 @@ export const HomePage: React.FC = () => {
                         </p>
                         <p className="mt-1 text-xs text-ink-muted">{stat.detail}</p>
                       </div>
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy transition-colors duration-300 group-hover:bg-racing/10 group-hover:text-racing">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </div>
+                      <IconBadge
+                        icon={Icon}
+                        variant={idx % 2 === 1 ? 'glass-orange' : 'glass-navy'}
+                        size="md"
+                        rounded="xl"
+                        hoverSwap={idx % 2 === 1 ? 'orange' : 'navy'}
+                      />
                     </div>
                   </div>
                 </StaggerCard>
@@ -153,9 +158,13 @@ export const HomePage: React.FC = () => {
                     to={pillar.to}
                     className="card-corporate-interactive group flex h-full flex-col p-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
                   >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-white transition-colors duration-300 group-hover:bg-racing">
-                      <Icon className="h-6 w-6" aria-hidden="true" />
-                    </div>
+                    <IconBadge
+                      icon={Icon}
+                      variant="navy"
+                      size="lg"
+                      rounded="2xl"
+                      hoverSwap="orange"
+                    />
                     <p className="mt-6 text-xs font-semibold uppercase tracking-[0.12em] text-racing">
                       {pillar.eyebrow}
                     </p>

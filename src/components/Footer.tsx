@@ -81,8 +81,10 @@ export const Footer: React.FC = () => {
               Contact Info
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-white/80">
-              <li className="flex items-start gap-3">
-                <Globe className="mt-0.5 h-4 w-4 shrink-0 text-racing" aria-hidden="true" />
+              <li className="flex items-center gap-3">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-racing ring-1 ring-inset ring-white/15">
+                  <Globe className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                </span>
                 <a
                   href={COMPANY.websiteUrl}
                   target="_blank"
@@ -92,8 +94,10 @@ export const Footer: React.FC = () => {
                   {COMPANY.website}
                 </a>
               </li>
-              <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-racing" aria-hidden="true" />
+              <li className="flex items-center gap-3">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-racing ring-1 ring-inset ring-white/15">
+                  <Mail className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                </span>
                 <a
                   href={`mailto:${COMPANY.email}`}
                   className="transition-colors hover:text-white"
@@ -102,8 +106,12 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-racing" aria-hidden="true" />
-                <span>{COMPANY.locationSummary} (Telangana, AP, Karnataka, TN &amp; Kerala)</span>
+                <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-racing ring-1 ring-inset ring-white/15">
+                  <MapPin className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <span className="leading-relaxed">
+                  {COMPANY.locationSummary} (Telangana, AP, Karnataka, TN &amp; Kerala)
+                </span>
               </li>
             </ul>
           </div>

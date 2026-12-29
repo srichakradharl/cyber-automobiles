@@ -17,6 +17,7 @@ import {
 } from '../data/brands';
 import { useEnquiry } from '../context/EnquiryContext';
 import { FadeInView } from '../components/MotionPrimitives';
+import { IconBadge } from '../components/IconBadge';
 
 export const ProductsPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -64,9 +65,7 @@ export const ProductsPage: React.FC = () => {
         <div className="container-corporate">
           <FadeInView>
             <div className="card-corporate flex flex-col items-start gap-5 border-l-4 border-l-racing bg-gradient-to-br from-navy-50/70 via-white to-white p-7 sm:flex-row sm:items-center sm:p-9">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-navy text-white">
-                <Package className="h-7 w-7" aria-hidden="true" />
-              </div>
+              <IconBadge icon={Package} variant="navy" size="xl" rounded="2xl" />
               <div>
                 <h2 className="font-heading text-xl font-bold text-navy-deep sm:text-2xl">
                   Premium Brand Partners
@@ -240,9 +239,12 @@ export const ProductsPage: React.FC = () => {
               return (
                 <FadeInView key={segment.id} delay={idx * 0.08}>
                   <div className="card-corporate h-full p-8">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-white">
-                      <Icon className="h-6 w-6" aria-hidden="true" />
-                    </div>
+                    <IconBadge
+                      icon={Icon}
+                      variant={idx === 0 ? 'navy' : 'orange'}
+                      size="lg"
+                      rounded="2xl"
+                    />
                     <h3 className="mt-5 font-heading text-2xl font-bold text-navy-deep">
                       {segment.title}
                     </h3>
@@ -269,8 +271,8 @@ export const ProductsPage: React.FC = () => {
           {/* Quality Assurance Statement */}
           <FadeInView className="mt-10">
             <div className="rounded-2xl bg-gradient-to-r from-navy-deep to-navy p-8 text-center text-white shadow-corporate-hover sm:p-10">
-              <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-racing/20 text-racing">
-                <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+              <div className="mx-auto inline-flex">
+                <IconBadge icon={CheckCircle2} variant="dark-glass" size="lg" rounded="full" />
               </div>
               <h2 className="mt-4 font-heading text-2xl font-extrabold sm:text-3xl">
                 Setting the Standard in Automotive Excellence

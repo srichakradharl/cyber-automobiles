@@ -13,6 +13,7 @@ import { BranchCarousel } from '../components/BranchCarousel';
 import { BRANCH_LOCATIONS, PRESENCE_STATES } from '../data/locations';
 import { useEnquiry } from '../context/EnquiryContext';
 import { FadeInView } from '../components/MotionPrimitives';
+import { IconBadge } from '../components/IconBadge';
 
 export const PresencePage: React.FC = () => {
   const [selectedState, setSelectedState] = useState<string>('All States');
@@ -50,9 +51,7 @@ export const PresencePage: React.FC = () => {
             <FadeInView className="lg:col-span-5">
               <div className="card-corporate flex h-full flex-col justify-between bg-gradient-to-br from-navy-50/80 via-white to-white p-7 sm:p-8">
                 <div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-white">
-                    <MapPin className="h-6 w-6" aria-hidden="true" />
-                  </div>
+                  <IconBadge icon={MapPin} variant="navy" size="lg" rounded="2xl" />
                   <h2 className="mt-5 font-heading text-2xl font-bold text-navy-deep">
                     Pan-South India Reach
                   </h2>
@@ -208,27 +207,24 @@ export const PresencePage: React.FC = () => {
                         </div>
 
                         <div className="mt-5 space-y-3 text-sm text-ink-body">
-                          <div className="flex items-start gap-2.5">
-                            <User
-                              className="mt-0.5 h-4 w-4 shrink-0 text-navy"
-                              aria-hidden="true"
-                            />
+                          <div className="flex items-center gap-3">
+                            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-navy/10 bg-navy-50 text-navy">
+                              <User className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                            </span>
                             <span className="font-semibold text-ink-dark">{loc.contact}</span>
                           </div>
-                          <div className="flex items-start gap-2.5">
-                            <Building2
-                              className="mt-0.5 h-4 w-4 shrink-0 text-navy"
-                              aria-hidden="true"
-                            />
+                          <div className="flex items-center gap-3">
+                            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-surface-border bg-surface-grey text-navy">
+                              <Building2 className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                            </span>
                             <span className="text-xs font-medium uppercase tracking-wide text-ink-muted">
                               {loc.company}
                             </span>
                           </div>
-                          <div className="flex items-start gap-2.5">
-                            <MapPin
-                              className="mt-0.5 h-4 w-4 shrink-0 text-racing"
-                              aria-hidden="true"
-                            />
+                          <div className="flex items-start gap-3">
+                            <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-racing/15 bg-racing-light text-racing">
+                              <MapPin className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                            </span>
                             <p className="leading-relaxed">{loc.address}</p>
                           </div>
                         </div>
@@ -298,7 +294,7 @@ export const PresencePage: React.FC = () => {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <FadeInView>
               <div className="card-corporate h-full border-t-4 border-t-navy p-8">
-                <MapPin className="h-7 w-7 text-racing" aria-hidden="true" />
+                <IconBadge icon={MapPin} variant="orange" size="lg" rounded="2xl" />
                 <h3 className="mt-4 font-heading text-xl font-bold text-navy-deep">
                   5 States, Complete Reach
                 </h3>
@@ -310,7 +306,7 @@ export const PresencePage: React.FC = () => {
             </FadeInView>
             <FadeInView delay={0.08}>
               <div className="card-corporate h-full border-t-4 border-t-racing p-8">
-                <Warehouse className="h-7 w-7 text-navy" aria-hidden="true" />
+                <IconBadge icon={Warehouse} variant="navy" size="lg" rounded="2xl" />
                 <h3 className="mt-4 font-heading text-xl font-bold text-navy-deep">
                   3+ Lakh Sq.Ft of Modern Warehousing
                 </h3>

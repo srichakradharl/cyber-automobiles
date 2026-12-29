@@ -7,6 +7,7 @@ import { CULTURE_POINTS, TEAM_HIGHLIGHTS, TEAM_PILLARS } from '../data/team';
 import { useEnquiry } from '../context/EnquiryContext';
 import { FadeInView, StaggerCard, StaggerGrid } from '../components/MotionPrimitives';
 import { AnimatedCounter } from '../components/AnimatedCounter';
+import { IconBadge } from '../components/IconBadge';
 
 const PILLAR_ICONS = {
   Briefcase,
@@ -83,14 +84,17 @@ export const TeamPage: React.FC = () => {
       <section className="bg-surface-grey py-16 lg:py-20">
         <div className="container-corporate">
           <StaggerGrid className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {TEAM_PILLARS.map((pillar) => {
+            {TEAM_PILLARS.map((pillar, idx) => {
               const Icon = PILLAR_ICONS[pillar.icon];
               return (
                 <StaggerCard key={pillar.title}>
-                  <div className="card-corporate h-full p-8 transition-shadow hover:shadow-corporate-hover">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-white">
-                      <Icon className="h-6 w-6" aria-hidden="true" />
-                    </div>
+                  <div className="card-corporate group h-full p-8 transition-shadow hover:shadow-corporate-hover">
+                    <IconBadge
+                      icon={Icon}
+                      variant={idx % 2 === 1 ? 'orange' : 'navy'}
+                      size="lg"
+                      rounded="2xl"
+                    />
                     <h3 className="mt-5 font-heading text-xl font-bold text-navy-deep">
                       {pillar.title}
                     </h3>

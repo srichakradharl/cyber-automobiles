@@ -14,6 +14,7 @@ import { COMPANY } from '../data/company';
 import { WHY_CHOOSE_CYBER } from '../data/team';
 import { validateEnquiryForm } from '../components/EnquiryModal';
 import { FadeInView } from '../components/MotionPrimitives';
+import { IconBadge } from '../components/IconBadge';
 
 interface ContactValues {
   name: string;
@@ -73,10 +74,8 @@ export const ContactPage: React.FC = () => {
       <section className="relative z-10 -mt-8 pb-8">
         <div className="container-corporate">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="card-corporate flex flex-col items-center p-7 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-navy-50 text-navy">
-                <Mail className="h-6 w-6" aria-hidden="true" />
-              </div>
+            <div className="card-corporate group flex flex-col items-center p-7 text-center transition-all hover:-translate-y-1 hover:shadow-corporate-hover">
+              <IconBadge icon={Mail} variant="glass-navy" size="xl" rounded="2xl" hoverSwap="navy" />
               <h2 className="mt-4 font-heading text-lg font-bold text-navy-deep">Email Us</h2>
               <a
                 href={`mailto:${COMPANY.email}`}
@@ -86,18 +85,14 @@ export const ContactPage: React.FC = () => {
               </a>
             </div>
 
-            <div className="card-corporate flex flex-col items-center p-7 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-racing-light text-racing">
-                <Phone className="h-6 w-6" aria-hidden="true" />
-              </div>
+            <div className="card-corporate group flex flex-col items-center p-7 text-center transition-all hover:-translate-y-1 hover:shadow-corporate-hover">
+              <IconBadge icon={Phone} variant="glass-orange" size="xl" rounded="2xl" hoverSwap="orange" />
               <h2 className="mt-4 font-heading text-lg font-bold text-navy-deep">Call Us</h2>
               <p className="mt-1 text-sm text-ink-body">{COMPANY.phoneDisplay}</p>
             </div>
 
-            <div className="card-corporate flex flex-col items-center p-7 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-navy-50 text-navy">
-                <MapPin className="h-6 w-6" aria-hidden="true" />
-              </div>
+            <div className="card-corporate group flex flex-col items-center p-7 text-center transition-all hover:-translate-y-1 hover:shadow-corporate-hover">
+              <IconBadge icon={MapPin} variant="glass-navy" size="xl" rounded="2xl" hoverSwap="navy" />
               <h2 className="mt-4 font-heading text-lg font-bold text-navy-deep">Visit Us</h2>
               <Link
                 to="/presence"

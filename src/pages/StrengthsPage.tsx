@@ -14,8 +14,9 @@ import { PageHero } from '../components/PageHero';
 import { STRENGTHS, type StrengthIconName } from '../data/strengths';
 import { FadeInView, StaggerCard, StaggerGrid } from '../components/MotionPrimitives';
 import { useEnquiry } from '../context/EnquiryContext';
+import { IconBadge } from '../components/IconBadge';
 
-const ICON_MAP: Record<StrengthIconName, React.FC<{ className?: string }>> = {
+const ICON_MAP: Record<StrengthIconName, typeof Briefcase> = {
   Briefcase,
   Headphones,
   Truck,
@@ -46,9 +47,13 @@ export const StrengthsPage: React.FC = () => {
                   <article className="card-corporate group relative flex h-full flex-col overflow-hidden p-8 transition-all duration-300 hover:-translate-y-1 hover:border-navy/20 hover:shadow-corporate-hover">
                     <div className="absolute inset-x-0 top-0 h-1 bg-navy transition-colors duration-300 group-hover:bg-racing" />
                     <div className="flex items-start justify-between gap-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-50 text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-white">
-                        <Icon className="h-6 w-6" aria-hidden="true" />
-                      </div>
+                      <IconBadge
+                        icon={Icon}
+                        variant="glass-navy"
+                        size="lg"
+                        rounded="2xl"
+                        hoverSwap="orange"
+                      />
                       <span className="rounded-full bg-racing-light px-3 py-1 text-xs font-semibold text-racing">
                         {item.metric}
                       </span>

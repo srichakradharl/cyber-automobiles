@@ -10,6 +10,7 @@ import {
 } from '../data/about';
 import { FadeInView, StaggerCard, StaggerGrid } from '../components/MotionPrimitives';
 import { useEnquiry } from '../context/EnquiryContext';
+import { IconBadge } from '../components/IconBadge';
 
 export const AboutPage: React.FC = () => {
   const { openEnquiry } = useEnquiry();
@@ -78,9 +79,7 @@ export const AboutPage: React.FC = () => {
       <section className="bg-surface-grey py-16 lg:py-24">
         <div className="container-corporate">
           <FadeInView className="mx-auto max-w-3xl text-center">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-white">
-              <TrendingUp className="h-6 w-6" aria-hidden="true" />
-            </div>
+            <IconBadge icon={TrendingUp} variant="navy" size="lg" rounded="2xl" />
             <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-navy-deep sm:text-4xl">
               Milestones of Growth
             </h2>
@@ -155,9 +154,7 @@ export const AboutPage: React.FC = () => {
             </FadeInView>
 
             <FadeInView delay={0.1} className="lg:col-span-6">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-racing/10 text-racing">
-                <MapPin className="h-6 w-6" aria-hidden="true" />
-              </div>
+              <IconBadge icon={MapPin} variant="orange" size="lg" rounded="2xl" />
               <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-navy-deep sm:text-4xl">
                 Expanding Horizons
               </h2>

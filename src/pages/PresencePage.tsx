@@ -133,116 +133,159 @@ export const PresencePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {filteredLocations.map((loc) => {
+          <div className="relative mt-10 space-y-8 lg:space-y-12">
+            {/* Subtle desktop center connector line reinforcing the zig-zag rhythm */}
+            <div
+              className="pointer-events-none absolute bottom-12 left-1/2 top-12 hidden w-px -translate-x-1/2 bg-gradient-to-b from-navy/10 via-racing/35 to-navy/10 lg:block"
+              aria-hidden="true"
+            />
+
+            {filteredLocations.map((loc, idx) => {
               const mapOpen = expandedMapId === loc.id;
+              const isReversed = idx % 2 === 1;
+              const orderNumber = String(idx + 1).padStart(2, '0');
+
               return (
-                <article
-                  key={loc.id}
-                  id={loc.id}
-                  className="card-corporate flex scroll-mt-28 flex-col overflow-hidden p-5 sm:p-6"
-                >
-                  {/* Gallery Carousel */}
-                  <BranchCarousel images={loc.images} city={loc.city} />
-
-                  {/* Details */}
-                  <div className="mt-5 flex flex-1 flex-col">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-racing-light px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-racing">
-                          {loc.state}
-                        </span>
-                        <h3 className="mt-1.5 font-heading text-xl font-extrabold text-navy-deep">
-                          {loc.city}
-                        </h3>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => handleCopyGst(loc.gst, loc.id)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-grey px-2.5 py-1.5 text-xs font-medium text-ink-dark transition-colors hover:border-navy/30 hover:bg-navy-50"
-                        title="Copy GSTIN"
+                <FadeInView key={loc.id} y={20}>
+                  <article
+                    id={loc.id}
+                    className={`card-corporate relative scroll-mt-28 overflow-hidden border-t-4 transition-shadow duration-300 hover:shadow-corporate-hover lg:border-t ${
+                      isReversed
+                        ? 'border-t-racing lg:border-r-4 lg:border-r-racing lg:border-t-surface-border'
+                        : 'border-t-navy lg:border-l-4 lg:border-l-navy lg:border-t-surface-border'
+                    }`}
+                  >
+                    <div className="grid grid-cols-1 items-center lg:grid-cols-12">
+                      {/* Photo Gallery Side (alternates Left / Right on desktop) */}
+                      <div
+                        className={`p-4 sm:p-5 lg:col-span-6 lg:p-6 ${
+                          isReversed ? 'lg:order-2' : 'lg:order-1'
+                        }`}
                       >
-                        <span>GST: {loc.gst}</span>
-                        {copiedGst === loc.id ? (
-                          <Check className="h-3.5 w-3.5 text-green-600" />
-                        ) : (
-                          <Copy className="h-3.5 w-3.5 text-ink-muted" />
-                        )}
-                      </button>
+                        <BranchCarousel images={loc.images} city={loc.city} />
+                      </div>
+
+                      {/* Branch Details Side */}
+                      <div
+                        className={`flex flex-col justify-center px-5 pb-6 pt-1 sm:px-7 sm:pb-7 lg:col-span-6 lg:py-8 ${
+                          isReversed
+                            ? 'lg:order-1 lg:pl-9 lg:pr-6'
+                            : 'lg:order-2 lg:pl-6 lg:pr-9'
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex items-center gap-3">
+                            <span
+                              className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-heading text-xs font-extrabold text-white shadow-sm ${
+                                isReversed ? 'bg-racing' : 'bg-navy'
+                              }`}
+                            >
+                              {orderNumber}
+                            </span>
+                            <div>
+                              <span className="inline-flex items-center gap-1 rounded-full bg-racing-light px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-racing">
+                                {loc.state}
+                              </span>
+                              <h3 className="mt-1 font-heading text-xl font-extrabold text-navy-deep sm:text-2xl">
+                                {loc.city}
+                              </h3>
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => handleCopyGst(loc.gst, loc.id)}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-surface-border bg-surface-grey px-2.5 py-1.5 text-xs font-medium text-ink-dark transition-colors hover:border-navy/30 hover:bg-navy-50"
+                            title="Copy GSTIN"
+                          >
+                            <span>GST: {loc.gst}</span>
+                            {copiedGst === loc.id ? (
+                              <Check className="h-3.5 w-3.5 text-green-600" />
+                            ) : (
+                              <Copy className="h-3.5 w-3.5 text-ink-muted" />
+                            )}
+                          </button>
+                        </div>
+
+                        <div className="mt-5 space-y-3 text-sm text-ink-body">
+                          <div className="flex items-start gap-2.5">
+                            <User
+                              className="mt-0.5 h-4 w-4 shrink-0 text-navy"
+                              aria-hidden="true"
+                            />
+                            <span className="font-semibold text-ink-dark">{loc.contact}</span>
+                          </div>
+                          <div className="flex items-start gap-2.5">
+                            <Building2
+                              className="mt-0.5 h-4 w-4 shrink-0 text-navy"
+                              aria-hidden="true"
+                            />
+                            <span className="text-xs font-medium uppercase tracking-wide text-ink-muted">
+                              {loc.company}
+                            </span>
+                          </div>
+                          <div className="flex items-start gap-2.5">
+                            <MapPin
+                              className="mt-0.5 h-4 w-4 shrink-0 text-racing"
+                              aria-hidden="true"
+                            />
+                            <p className="leading-relaxed">{loc.address}</p>
+                          </div>
+                        </div>
+
+                        {/* Actions */}
+                        <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-surface-border pt-5">
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                              loc.mapQuery
+                            )}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-primary-navy px-4 py-2 text-xs"
+                          >
+                            Get Directions
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                          <button
+                            type="button"
+                            onClick={() => setExpandedMapId(mapOpen ? null : loc.id)}
+                            className="btn-outline-navy px-4 py-2 text-xs"
+                          >
+                            {mapOpen ? 'Hide Map' : 'Preview Map'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              openEnquiry({
+                                category: 'Branch / Distribution Hub',
+                                subject: `Branch Enquiry — ${loc.city}`,
+                              })
+                            }
+                            className="ml-auto text-xs font-semibold text-racing hover:underline"
+                          >
+                            Enquire Branch
+                          </button>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="mt-4 space-y-2.5 text-sm text-ink-body">
-                      <div className="flex items-start gap-2.5">
-                        <User className="mt-0.5 h-4 w-4 shrink-0 text-navy" aria-hidden="true" />
-                        <span className="font-semibold text-ink-dark">{loc.contact}</span>
-                      </div>
-                      <div className="flex items-start gap-2.5">
-                        <Building2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-navy"
-                          aria-hidden="true"
-                        />
-                        <span className="text-xs font-medium uppercase tracking-wide text-ink-muted">
-                          {loc.company}
-                        </span>
-                      </div>
-                      <div className="flex items-start gap-2.5">
-                        <MapPin
-                          className="mt-0.5 h-4 w-4 shrink-0 text-racing"
-                          aria-hidden="true"
-                        />
-                        <p className="leading-relaxed">{loc.address}</p>
-                      </div>
-                    </div>
-
-                    {/* Actions */}
-                    <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-surface-border pt-4">
-                      <a
-                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                          loc.mapQuery
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-primary-navy px-4 py-2 text-xs"
-                      >
-                        Get Directions
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => setExpandedMapId(mapOpen ? null : loc.id)}
-                        className="btn-outline-navy px-4 py-2 text-xs"
-                      >
-                        {mapOpen ? 'Hide Map' : 'Preview Map'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          openEnquiry({
-                            category: 'Branch / Distribution Hub',
-                            subject: `Branch Enquiry — ${loc.city}`,
-                          })
-                        }
-                        className="ml-auto text-xs font-semibold text-racing hover:underline"
-                      >
-                        Enquire Branch
-                      </button>
-                    </div>
-
-                    {/* On-demand branch map */}
+                    {/* Full-width expandable branch map */}
                     {mapOpen && (
-                      <div className="mt-4 overflow-hidden rounded-xl border border-surface-border">
-                        <iframe
-                          title={`Map for Cyber Automobiles ${loc.city}`}
-                          src={`https://maps.google.com/maps?q=${encodeURIComponent(
-                            loc.mapQuery
-                          )}&z=14&output=embed`}
-                          className="h-56 w-full border-0"
-                          loading="lazy"
-                        />
+                      <div className="border-t border-surface-border bg-surface-grey/60 p-4 sm:p-5">
+                        <div className="overflow-hidden rounded-xl border border-surface-border bg-white">
+                          <iframe
+                            title={`Map for Cyber Automobiles ${loc.city}`}
+                            src={`https://maps.google.com/maps?q=${encodeURIComponent(
+                              loc.mapQuery
+                            )}&z=14&output=embed`}
+                            className="h-64 w-full border-0"
+                            loading="lazy"
+                          />
+                        </div>
                       </div>
                     )}
-                  </div>
-                </article>
+                  </article>
+                </FadeInView>
               );
             })}
           </div>

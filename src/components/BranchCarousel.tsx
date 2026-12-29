@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 
 interface BranchCarouselProps {
@@ -9,10 +9,21 @@ interface BranchCarouselProps {
 export const BranchCarousel: React.FC<BranchCarouselProps> = ({ images, city }) => {
   const [index, setIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [isPortrait, setIsPortrait] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
 
   const hasMultiple = images.length > 1;
   const goPrev = () => setIndex((prev) => (prev - 1 + images.length) % images.length);
   const goNext = () => setIndex((prev) => (prev + 1) % images.length);
+
+  useEffect(() => {
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setIsPortrait(el.naturalHeight > el.naturalWidth);
+    } else {
+      setIsPortrait(false);
+    }
+  }, [index, images]);
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -25,14 +36,34 @@ export const BranchCarousel: React.FC<BranchCarouselProps> = ({ images, city }) 
     return () => window.removeEventListener('keydown', onKey);
   }, [lightboxOpen, hasMultiple, images.length]);
 
+  const handleImageLoad = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const img = e.currentTarget;
+    setIsPortrait(img.naturalHeight > img.naturalWidth);
+  };
+
   return (
     <>
-      <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-surface-grey">
+      <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-navy-dark">
+        {/* Ambient blurred fill when a branch photo is portrait (prevents harsh cropping/blurry stretch) */}
+        {isPortrait && (
+          <img
+            src={images[index]}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-xl"
+          />
+        )}
+
         <img
+          ref={imgRef}
           src={images[index]}
           alt={`${city} distribution facility ${index + 1}`}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          decoding="async"
+          onLoad={handleImageLoad}
+          className={`relative h-full w-full brightness-[1.02] contrast-[1.04] saturate-[1.04] transition-opacity duration-300 ${
+            isPortrait ? 'object-contain' : 'object-cover'
+          }`}
         />
 
         {/* Gradient vignette for readable controls */}
